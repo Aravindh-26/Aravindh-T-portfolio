@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aravindh T - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 20px;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--primary);
+        }
+        
+        .header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header-content h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+            margin: 10px auto;
+        }
+        
+        /* Summary Section */
+        .summary {
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .skill-category h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        .skill-list #h5 a{
+            color: #2c3e50;
+        }
+        .skill-list #h5 a:hover{
+            color: #3498db;
+        }
+        
+        .skill-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skill-list li:before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+        
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .btn {
+            padding: 14px 28px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn a{
+            text-decoration: none;
+            color: whitesmoke;
+        }
+        .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(45deg, #764ba2, #667eea);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .project-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+        }
+        
+        .project-header h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .project-type {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .project-body {
+            padding: 20px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .tech-tag {
+            background-color: var(--light);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .project-features {
+            list-style-type: none;
+        }
+        
+        .project-features li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .project-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* Education & Certifications */
+        .edu-cert-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .edu-card, .cert-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .edu-card h3, .cert-card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .edu-date, .cert-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content h2 {
+                font-size: 1.2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="profile-img">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="header-content">
+                <h1>Aravindh T</h1>
+                <h2>Java Software Developer</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>aravindhraj2002@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9894659775</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Chennai, Tamil Nadu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Executive Summary Section -->
+    <section class="summary-section">
+        <div class="container">
+            <h2 class="section-title">Executive Summary</h2>
+            <div class="summary">
+                <p>Motivated Entry-level Java Developer with expertise in the full development lifecycle of Java-based web applications. Proficient in Core Java (OOP, Collections, Exception Handling), Spring Boot, Servlets, JDBC, and MySQL. Hands-on experience in designing and developing RESTful APIs and implementing role-based security within a clean architectural framework. A collaborative team player dedicated to writing high-quality, maintainable code and leveraging strong problem-solving skills to contribute effectively to development projects.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <ul class="skill-list">
+                        <li>Core JAVA [ OOPs, Exception Handling, Collection ]</li>
+                        <li>SQL [ Joins, Subqueries ]</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-server"></i> Backend Frameworks</h3>
+                    <ul class="skill-list">
+                        <li>JDBC, Servlets/JSP, Hibernate</li>
+                        <li>Spring Framework, Spring Boot, Spring MVC, JPA</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Tools & Methodologies</h3>
+                    <ul class="skill-list">
+                        <li>GitHub, Eclipse IDE, Maven</li>
+                        <li>Agile SDLC principles</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-globe"></i> Web Technologies</h3>
+                    <ul class="skill-list">
+                        <li>HTML, CSS, JavaScript [ Responsive Design ]</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-brain"></i> Problem Solving</h3>
+                    <ul class="skill-list">
+                        <li>Solved 200+ problems across multiple coding platforms</li>
+                        <h4 id="h5">
+                            <a href="" style="text-decoration: none;">GFG profile</a> | 
+                            <a href="" style="text-decoration: none;">LeetCode profile</a> | 
+                            <a href=""style="text-decoration: none;">CodeChef profile</a>
+                        </h4>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-container">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>"Save A Beat" - Blood Donation Management System</h3>
+                        <div class="project-type">Web Application | Full Stack Java Developer</div>
+                    </div>
+                    <div class="project-body">
+                        <div class="tech-stack">
+                            <span class="tech-tag">JAVA</span>
+                            <span class="tech-tag">JDBC</span>
+                            <span class="tech-tag">HttpServlet</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Eclipse IDE</span>
+                        </div>
+                        <ul class="project-features">
+                            <li>Engineered a full-stack blood donation system using JSP/Servlets, JDBC, and MySQL</li>
+                            <li>Implemented secure role-based access control for administrators and donors</li>
+                            <li>Automated critical workflows - donor registration, camp scheduling, inventory management</li>
+                            <li>Ensured data integrity via transactions and PreparedStatements</li>
+                            <li>Enhanced operational efficiency with interactive dashboards and real-time inventory tracking</li>
+                        </ul>
+                        <button class="btn"><a href="https://github.com/Aravindh-26/Blood-Donation-Management-Web-App">GitHub</a></button>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>"Split-it" - Expense Splitting and Settlement Platform</h3>
+                        <div class="project-type">RESTful API Web Application | Backend SpringBoot Developer</div>
+                    </div>
+                    <div class="project-body">
+                        <div class="tech-stack">
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">Spring-MVC</span>
+                            <span class="tech-tag">Spring Data JPA</span>
+                            <span class="tech-tag">Spring Security</span>
+                            <span class="tech-tag">REST API</span>
+                            <span class="tech-tag">H2 database</span>
+                            <span class="tech-tag">React+Vite</span>
+                        </div>
+                        <ul class="project-features">
+                            <li>Developed and secured RESTful API using Spring Boot</li>
+                            <li>Managed group expense resource models (User, Group, Expense, Settlement)</li>
+                            <li>Implemented Spring Security for robust authentication and authorization</li>
+                            <li>Developed core business logic in Settlement service to calculate minimum debt transfers</li>
+                            <li>Designed Controller-Service-Repository architecture for clean separation of concerns</li>
+                        </ul>
+                        <button class="btn"><a href="https://github.com/Aravindh-26/expense-splitter-backend">GitHub</a></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section class="edu-cert-section">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="edu-cert-container">
+                <div class="cert-card">
+                    <h3>Java Full Stack Development - Qspiders</h3>
+                    <div class="cert-date">Feb - Oct 2025</div>
+                </div>
+                <div class="cert-card">
+                    <h3>Spring Boot Essentials - Scaler Topics</h3>
+                    <div class="cert-date">Jul 2025</div>
+                </div>
+                <div class="cert-card">
+                    <h3>Responsive Web Design - Free Code Camp</h3>
+                    <div class="cert-date">Aug 2025</div>
+                </div>
+                <div class="cert-card">
+                    <h3>Java DSA Course - Scaler Topics</h3>
+                    <div class="cert-date">Aug 2025</div>
+                </div>
+            </div>
+            <br>
+            <h2 class="section-title">Education</h2>
+             <div class="edu-cert-container">
+                <div class="edu-card">
+                    <h3>B.E. Electronics and Communication Engineering</h3>
+                    <div class="edu-date">2020 - 2024</div>
+                    <p>Karpagam Institute of Technology (Anna University Affiliated), Coimbatore, Tamil Nadu</p>
+                    <p>Aggregate: <b>75.3%</b></p>
+                </div>
+                <div class="edu-card">
+                    <h3>Higher Secondary Schooling</h3>
+                    <div class="edu-date">2019 - 2020</div>
+                    <p>Erode Hindu Kalvi Nilayam, Erode, Tamil Nadu</p>
+                    <p>Secured : <b>71%</b></p>
+                </div>
+                <div class="edu-card">
+                    <h3>Secondary Schooling</h3>
+                    <div class="edu-date">2017 - 2018</div>
+                    <p>Erode Hindu Kalvi Nilayam, Erode, Tamil Nadu</p>
+                    <p>Secured : <b>91%</b></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="mailto:aravindhraj2002@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/aravindh-t/"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/Aravindh-26/"><i class="fab fa-github"></i></a>
+            </div>
+            <p>© 2023 Aravindh T. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
